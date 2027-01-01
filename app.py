@@ -59,9 +59,9 @@ st.subheader("Implied Volatility Calculator")
 market_price = st.number_input(
     "Observed Call Option Price",
     min_value=0.01,
-    value=float(call_price)
+    value=float(call_price),
+    key="market_price"
 )
-
 if st.button("Calculate Implied Volatility"):
     iv = implied_vol_call(market_price, S0, K, r, T)
     st.success(f"Implied Volatility: {iv:.6f} ({iv*100:.2f}%)")
