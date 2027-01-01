@@ -16,6 +16,20 @@ st.set_page_config(
 )
 
 st.title("Options Pricing & Quantitative Research Laboratory")
+st.markdown("""
+Welcome to the **Options Pricing & Quantitative Research Laboratory**.
+
+This interactive project explores how financial derivatives are valued
+using mathematical models and computational techniques.
+
+Explore European option pricing, simulate possible market outcomes,
+estimate implied volatility, and study volatility patterns.
+
+Use the controls to experiment with different market assumptions and
+observe how they influence option values and risk measures.
+""")
+
+st.info("Tip: Change the input parameters in the sidebar to experiment with different market scenarios.")
 st.caption("An interactive laboratory for European derivatives pricing")
 
 st.sidebar.header("Option Parameters")
