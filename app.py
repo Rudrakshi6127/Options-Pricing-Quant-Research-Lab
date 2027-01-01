@@ -61,6 +61,15 @@ c1, c2, c3 = st.columns(3)
 c1.metric("European Call Price", f"{call_price:.4f}")
 c2.metric("European Put Price", f"{put_price:.4f}")
 c3.metric("Call Vega", f"{call_vega:.4f}")
+st.info("""
+**Understanding the results**
+
+- **Call Price:** The theoretical value of the right to buy the asset.
+- **Put Price:** The theoretical value of the right to sell the asset.
+- **Vega:** Measures how sensitive the call option price is to changes
+  in volatility. A Vega of 10 means approximately a 0.10 increase in
+  option value for a one-percentage-point rise in volatility.
+""")
 
 st.divider()
 
