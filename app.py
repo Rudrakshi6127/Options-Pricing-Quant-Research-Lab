@@ -1,1 +1,79 @@
 
+import streamlit as st
+import numpy as np
+import matplotlib.pyplot as plt
+
+from options_lab import (
+    bs_price_and_vega,
+    mc_compare,
+    implied_vol_call
+)
+
+st.set_page_config(
+    page_title="Options Research Laboratory",
+    page_icon="📈",
+    layout="wide"
+)
+
+st.title("Options Pricing & Quantitative Research Laboratory")
+st.caption("An interactive laboratory for European derivatives pricing")
+
+st.sidebar.header("Option Parameters")
+
+S0 = st.sidebar.number_input("Spot Price (S0)", min_value=1.0, value=100.0)
+K = st.sidebar.number_input("Strike Price (K)", min_value=1.0, value=100.0)
+r = st.sidebar.number_input("Risk-free Rate", min_value=0.0, max_value=1.0, value=0.05, step=0.01)
+sigma = st.sidebar.slider("Volatility", 0.05, 1.0, 0.20)
+T = st.sidebar.slider("Time to Expiry (years)", 0.1, 5.0, 1.0)
+
+st.subheader("Black–Scholes Valuation")
+
+call_price, call_vega = bs_price_and_vega(S0, K, r, sigma, T, "call")
+put_price, _ = bs_price_and_vega(S0, K, r, sigma, T, "put")
+
+c1, c2, c3 = st.columns(3)
+c1.metric("European Call Price", f"{call_price:.4f}")
+c2.metric("European Put Price", f"{put_price:.4f}")
+c3.metric("Call Vega", f"{call_vega:.4f}")
+
+st.divider()
+
+st.subheader("Monte Carlo Simulation")
+
+paths = st.selectbox(
+    "Number of simulation paths",
+    [1000, 4000, 16000, 64000, 200000],
+    index=2
+)
+
+if st.button("Run Monte Carlo Simulation"):
+    result = mc_compare(S0, K, r, sigma, T, paths)
+
+    st.write("Simulation results:")
+    st.write(result)
+
+st.divider()
+
+st.subheader("Implied Volatility Calculator")
+
+market_price = st.number_input(
+    "Observed Call Option Price",
+    min_value=0.01,
+    value=float(call_price)
+)
+
+if st.button("Calculate Implied Volatility"):
+    iv = implied_vol_call(market_price, S0, K, r, T)
+    st.success(f"Implied Volatility: {iv:.6f} ({iv*100:.2f}%)")
+
+st.divider()
+
+st.subheader("Research Visualizations")
+
+st.image("options_lab.png", use_container_width=True)
+
+st.caption(
+    "Educational model using synthetic research data. "
+    "Not a live trading system or investment recommendation."
+)
+
