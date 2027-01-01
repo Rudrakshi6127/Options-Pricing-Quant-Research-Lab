@@ -41,6 +41,18 @@ sigma = st.sidebar.slider("Volatility", 0.05, 1.0, 0.20)
 T = st.sidebar.slider("Time to Expiry (years)", 0.1, 5.0, 1.0)
 
 st.subheader("Black–Scholes Valuation")
+st.markdown("""
+The **Black–Scholes Model** estimates the theoretical value of European
+call and put options using mathematical assumptions about the market.
+
+Try changing the parameters in the sidebar to see how the option's
+value responds to changes in stock price, volatility, interest rates,
+and time to expiry.
+
+**What to observe:** Higher volatility generally increases the value
+of both call and put options because greater price uncertainty creates
+more potential upside for the option holder.
+""")
 
 call_price, call_vega = bs_price_and_vega(S0, K, r, sigma, T, "call")
 put_price, _ = bs_price_and_vega(S0, K, r, sigma, T, "put")
