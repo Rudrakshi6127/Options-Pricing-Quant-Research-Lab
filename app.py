@@ -119,7 +119,23 @@ precise Monte Carlo estimate for the same simulation setup.
 st.divider()
 
 st.subheader("Implied Volatility Calculator")
+st.markdown("""
+**Implied Volatility (IV)** is the volatility level implied by an
+option's observed market price.
 
+Unlike historical volatility, which looks at past price movements,
+implied volatility is derived from the current option price using
+an option pricing model.
+
+**Why is it useful?**
+
+- It helps quantify the market's expectations of future price fluctuations.
+- It allows us to compare volatility expectations across options.
+- It is an important input in quantitative option pricing and risk analysis.
+
+Enter an observed call option price below to estimate the volatility
+that makes the Black–Scholes model match that price.
+""")
 market_price = st.number_input(
     "Observed Call Option Price",
     min_value=0.01,
