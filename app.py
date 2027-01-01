@@ -74,6 +74,23 @@ st.info("""
 st.divider()
 
 st.subheader("Monte Carlo Simulation")
+st.markdown("""
+Monte Carlo simulation estimates an option's value by generating
+many possible future stock-price outcomes.
+
+Instead of relying only on a mathematical formula, it uses
+random simulations to approximate the expected payoff of an option.
+
+**Why does this matter?**
+
+- More simulation paths generally produce more stable estimates.
+- Randomness means results can vary between simulation runs.
+- Antithetic Variates use paired simulations to reduce estimation
+  variance and improve computational efficiency.
+
+In this experiment, compare standard Monte Carlo with the
+antithetic variance reduction technique.
+""")
 
 paths = st.selectbox(
     "Number of simulation paths",
