@@ -101,8 +101,20 @@ paths = st.selectbox(
 if st.button("Run Monte Carlo Simulation"):
     result = mc_compare(S0, K, r, sigma, T, paths)
 
-    st.write("Simulation results:")
-    st.write(result)
+    st.write("### Simulation Results")
+
+st.write("""
+The results below compare two approaches to estimating the
+European call option price.
+""")
+
+st.json(result)
+
+st.caption("""
+**How to interpret the results:** Compare the estimated prices
+and standard errors. A lower standard error indicates a more
+precise Monte Carlo estimate for the same simulation setup.
+""")
 
 st.divider()
 
